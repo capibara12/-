@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Система управления графиками - Вход</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color:rgb(70, 70, 245) ;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .login-container {
+            max-width: 500px;
+            width: 100%;
+        }
+
+        .login-card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            animation: fadeInUp 0.5s ease;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .login-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .login-header h1 {
+            font-size: 28px;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .login-header p {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .role-selector {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .role-btn {
+            flex: 1;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            background: white;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.3s;
+            color: #666;
+        }
+
+        .role-btn.active {
+            background-color: rgb(151, 54, 175);
+            border-color: #667eea;
+            color: white;
+        }
+
+        .role-btn:hover:not(.active) {
+            border-color: #667eea;
+            background: #f5f5f5;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #555;
+            font-weight: 500;
+            font-size: 14px;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102,126,234,0.1);
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 14px;
+            background-color: blueviolet;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .login-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(102,126,234,0.4);
+        }
+
+        .error-message {
+            background: #f8d7da;
+            color: #ee5d6c;
+            padding: 12px;
+            border-radius: 10px;
+            margin-top: 20px;
+            text-align: center;
+            font-size: 14px;
+            display: none;
+        }
+
+        .demo-info {
+            margin-top: 20px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            font-size: 12px;
+            color: #666;
+            text-align: center;
+        }
+
+        .demo-info p {
+            margin: 5px 0;
+        }
+
+        .demo-info strong {
+            color: #667eea;
+        }
+
+        @media (max-width: 768px) {
+            .login-card {
+                padding: 25px;
+            }
+            .role-btn {
+                font-size: 14px;
+                padding: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="loginPage" class="login-container">
+        <div class="login-card">
+            <div class="login-header">
+                <h1>Управление графиками</h1>
+                <p>Войдите в систему, чтобы продолжить</p>
+            </div>
+
+            <div class="role-selector">
+                <button class="role-btn active" data-role="admin">Администратор</button>
+                <button class="role-btn" data-role="manager">Руководитель</button>
+                <button class="role-btn" data-role="employee">Сотрудник</button>
+            </div>
+
+            <form id="loginForm">
+                <div class="form-group">
+                    <label>Логин</label>
+                    <input type="text" id="loginInput" placeholder="Введите логин" autocomplete="off">
+                </div>
+
+                <div class="form-group">
+                    <label>Пароль</label>
+                    <input type="password" id="passwordInput" placeholder="Введите пароль">
+                </div>
+
+                <button type="submit" class="login-btn">Войти в систему →</button>
+            </form>
+
+            <div id="loginError" class="error-message"></div>
+
+            <div class="demo-info">
+                <p><strong>Тестовые данные для входа:</strong></p>
+                <p><strong>Администратор:</strong> admin / 1111</p>
+                <p><strong>Руководитель:</strong> manager / 2222 (управление своей группой)</p>
+                <p><strong>Сотрудник:</strong> employee / 3333 (только просмотр)</p>
+                <hr style="margin: 8px 0;">
+                <p><strong>Руководители групп:</strong><br>
+                Сизый Руководитель / 4444 (Группа Сизых)<br>
+                Васильков Руководитель / 5555 (Группа Василькова)<br>
+                Петьков Руководитель / 6666 (Группа Петькова)</p>
+                <hr style="margin: 8px 0;">
+                <p><strong>Сотрудники:</strong><br>
+                Сизый Александр / 3333 | Иванов Иван / 7777 | Петров Петр / 8888</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="mainApp" class="main-app" style="display: none; width: 100%;"></div>
+
+    <script>
+        const employeesData = [
+            { login: 'employee', password: '3333', name: 'Сизый Александр Петрович', alliance: 'Пупкина', group: 'Группа Сизых', role: 'employee' },
+            { login: 'ivanov', password: '7777', name: 'Иванов Иван Иванович', alliance: 'Пупкина', group: 'Группа Ивановых', role: 'employee' },
+            { login: 'petrov', password: '8888', name: 'Петров Петр Петрович', alliance: 'Тумбочкина', group: 'Группа Петровых', role: 'employee' }
+        ];
+
+        const managersData = [
+            { login: 'manager', password: '2222', name: 'Главный руководитель', alliance: null, group: null, role: 'manager', isSuperManager: true },
+            { login: 'siziy', password: '4444', name: 'Сизый Руководитель', alliance: 'Пупкина', group: 'Группа Сизых', role: 'manager', isSuperManager: false },
+            { login: 'vasilkov', password: '5555', name: 'Васильков Руководитель', alliance: 'Пупкина', group: 'Группа Василькова', role: 'manager', isSuperManager: false },
+            { login: 'petkov', password: '6666', name: 'Петьков Руководитель', alliance: 'Пупкина', group: 'Группа Петькова', role: 'manager', isSuperManager: false }
+        ];
+
+        const alliancesData = {
+            'Пупкина': [
+                { name: 'Группа Сизых', employees: ['Сизый Александр Петрович', 'Сизый Мария Ивановна'] },
+                { name: 'Группа Василькова', employees: ['Васильков Иван Сергеевич', 'Василькова Ольга Васильевна'] },
+                { name: 'Группа Петькова', employees: ['Петьков Дмитрий Алексеевич', 'Петькова Елена Дмитриевна'] },
+                { name: 'Группа Ивановых', employees: ['Иванов Иван Иванович', 'Иванова Анна Николаевна'] }
+            ],
+            'Тумбочкина': [
+                { name: 'Группа Кузнецовых', employees: ['Кузнецов Виктор Михайлович', 'Кузнецова Светлана Викторовна'] },
+                { name: 'Группа Смирновых', employees: ['Смирнов Алексей Иванович', 'Смирнова Наталья Алексеевна'] },
+                { name: 'Группа Поповых', employees: ['Попов Евгений Сергеевич', 'Попова Ирина Евгеньевна'] },
+                { name: 'Группа Волковых', employees: ['Волков Павел Дмитриевич', 'Волкова Екатерина Павловна'] }
+            ],
+            'Петровича': [
+                { name: 'Группа Морозовых', employees: ['Морозов Андрей Владимирович', 'Морозова Ольга Андреевна'] },
+                { name: 'Группа Лебедевых', employees: ['Лебедев Сергей Николаевич', 'Лебедева Мария Сергеевна'] },
+                { name: 'Группа Козловых', employees: ['Козлов Дмитрий Юрьевич', 'Козлова Анна Дмитриевна'] },
+                { name: 'Группа Соболевых', employees: ['Соболев Иван Петрович', 'Соболева Елена Ивановна'] }
+            ],
+            'Сидоровича': [
+                { name: 'Группа Никифоровых', employees: ['Никифоров Роман Александрович', 'Никифорова Татьяна Романовна'] },
+                { name: 'Группа Поляковых', employees: ['Поляков Михаил Васильевич', 'Полякова Ирина Михайловна'] },
+                { name: 'Группа Савельевых', employees: ['Савельев Алексей Константинович', 'Савельева Надежда Алексеевна'] },
+                { name: 'Группа Тарасовых', employees: ['Тарасов Владимир Сергеевич', 'Тарасова Ольга Владимировна'] }
+            ]
+        };
+
+        let currentUser = null;
+        let currentRole = 'admin';
+
+        document.querySelectorAll('.role-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.role-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                currentRole = this.dataset.role;
+                const loginInput = document.getElementById('loginInput');
+                if (currentRole === 'admin') {
+                    loginInput.placeholder = 'Введите логин (admin)';
+                } else if (currentRole === 'manager') {
+                    loginInput.placeholder = 'Введите логин (manager, siziy, vasilkov, petkov)';
+                } else {
+                    loginInput.placeholder = 'Введите логин (employee, ivanov, petrov)';
+                }
+            });
+        });
+
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const login = document.getElementById('loginInput').value.trim();
+            const password = document.getElementById('passwordInput').value;
+            const errorDiv = document.getElementById('loginError');
+            errorDiv.style.display = 'none';
+            errorDiv.textContent = '';
+            
+            if (!login || !password) {
+                showError('Пожалуйста, заполните все поля');
+                return;
+            }
+            
+            if (currentRole === 'admin') {
+                if (login === 'admin' && password === '1111') {
+                    currentUser = { role: 'admin', name: 'Администратор', isAdmin: true };
+                    loadMainApp();
+                } else {
+                    showError('Неверный логин или пароль администратора');
+                }
+            } else if (currentRole === 'manager') {
+                const manager = managersData.find(m => m.login === login && m.password === password);
+                if (manager) {
+                    currentUser = {
+                        role: 'manager',
+                        name: manager.name,
+                        login: manager.login,
+                        alliance: manager.alliance,
+                        group: manager.group,
+                        isSuperManager: manager.isSuperManager
+                    };
+                    loadMainApp();
+                } else {
+                    showError('Неверный логин или пароль руководителя');
+                }
+            } else {
+                const employee = employeesData.find(e => e.login === login && e.password === password);
+                if (employee) {
+                    currentUser = {
+                        role: 'employee',
+                        name: employee.name,
+                        login: employee.login,
+                        alliance: employee.alliance,
+                        group: employee.group
+                    };
+                    loadMainApp();
+                } else {
+                    showError('Неверный логин или пароль сотрудника');
+                }
+            }
+        });
+        
+        function showError(message) {
+            const errorDiv = document.getElementById('loginError');
+            errorDiv.textContent = message;
+            errorDiv.style.display = 'block';
+            setTimeout(() => {
+                errorDiv.style.display = 'none';
+            }, 3000);
+        }
+        
+        function loadMainApp() {
+            document.getElementById('loginPage').style.display = 'none';
+            const mainApp = document.getElementById('mainApp');
+            mainApp.style.display = 'block';
+            mainApp.innerHTML = getMainAppHTML();
+            initMainApp();
+        }
+        
+        function getMainAppHTML() {
+            return `
+                <style>
+                    * { margin: 0; padding: 0; box-sizing: border-box; }
+                    body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); min-height: 100vh; padding: 20px; }
+                    .app-container { max-width: 1400px; margin: 0 auto; display: flex; gap: 20px; flex-wrap: wrap; }
+                    .main-content { flex: 1; min-width: 300px; }
+                    .sidebar { width: 350px; position: sticky; top: 20px; height: fit-content; }
+                    .card { background: white; border-radius: 15px; padding: 20px; margin-bottom: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.2); }
+                    .card h1, .card h2, .card h3 { color: #333; margin-bottom: 15px; border-bottom: 2px solid #667eea; padding-bottom: 10px; }
+                    .user-info { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 15px; border-radius: 10px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; }
+                    .user-info .role-badge { background: rgba(255,255,255,0.2); padding: 4px 12px; border-radius: 20px; font-size: 12px; margin-top: 5px; display: inline-block; }
+                    .logout-btn { background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.3); padding: 8px 20px; border-radius: 8px; cursor: pointer; color: white; font-weight: 600; }
+                    .logout-btn:hover { background: rgba(255,255,255,0.3); }
+                    .form-group { margin-bottom: 15px; }
+                    label { display: block; margin-bottom: 5px; color: #555; font-weight: 500; }
+                    select, button { width: 100%; padding: 10px; border: 2px solid #e0e0e0; border-radius: 8px; font-size: 14px; background: white; }
+                    button { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; cursor: pointer; font-weight: 600; border: none; }
+                    button:hover { transform: translateY(-1px); box-shadow: 0 5px 15px rgba(102,126,234,0.4); }
+                    .table-wrapper { overflow-x: auto; }
+                    table { width: 100%; border-collapse: collapse; }
+                    th { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 12px; text-align: left; }
+                    td { padding: 12px; border-bottom: 1px solid #e0e0e0; }
+                    tr:hover { background: #f5f5f5; }
+                    .action-buttons { display: flex; gap: 5px; }
+                    .btn-icon { padding: 5px 10px; border: none; border-radius: 5px; cursor: pointer; }
+                    .btn-view { background: #2196F3; color: white; }
+                    .btn-edit { background: #4CAF50; color: white; }
+                    .btn-delete { background: #f44336; color: white; }
+                    .alert { padding: 12px; border-radius: 8px; margin-bottom: 15px; }
+                    .alert-warning { background: #fff3cd; color: #856404; border: 1px solid #ffeeba; }
+                    .alert-info { background: #d1ecf1; color: #0c5460; border: 1px solid #bee5eb; }
+                    .employee-details { display: none; margin-top: 20px; padding: 20px; background: #f8f9fa; border-radius: 10px; }
+                    .shift-item { background: white; padding: 10px; margin: 10px 0; border-radius: 8px; display: flex; justify-content: space-between; align-items: center; }
+                    .back-btn { background: #6c757d; margin-bottom: 15px; width: auto; padding: 8px 20px; }
+                    .stat-item { padding: 10px; margin: 10px 0; background: #f8f9fa; border-radius: 8px; border-left: 4px solid #667eea; }
+                    .stat-value { font-size: 20px; font-weight: bold; color: #667eea; }
+                    .warning-text { color: #f44336; font-weight: bold; }
+                    .modal { display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); }
+                    .modal-content { background: white; margin: 15% auto; padding: 25px; width: 400px; border-radius: 15px; }
+                    .modal-buttons { display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px; }
+                    .restricted-note { background: #fff3cd; color: #856404; padding: 10px; border-radius: 8px; margin-bottom: 15px; font-size: 14px; text-align: center; }
+                    
+                    .calendar-container { background: white; border-radius: 15px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+                    .calendar-header { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 15px; text-align: center; font-weight: bold; font-size: 18px; display: flex; justify-content: space-between; align-items: center; }
+                    .calendar-nav-btn { background: rgba(255,255,255,0.2); border: none; color: white; padding: 5px 12px; border-radius: 20px; cursor: pointer; font-size: 16px; width: auto; }
+                    .calendar-nav-btn:hover { background: rgba(255,255,255,0.3); transform: none; box-shadow: none; }
+                    .calendar-weekdays { display: grid; grid-template-columns: repeat(7, 1fr); background: #f0f0f0; text-align: center; padding: 10px 0; font-weight: bold; color: #555; }
+                    .calendar-days { display: grid; grid-template-columns: repeat(7, 1fr); background: white; }
+                    .calendar-day { min-height: 80px; border: 1px solid #e0e0e0; padding: 5px; position: relative; background: white; }
+                    .calendar-day.other-month { background: #fafafa; color: #ccc; }
+                    .calendar-day.today { background: #e8f0fe; border: 2px solid #667eea; }
+                    .day-number { font-weight: bold; margin-bottom: 5px; font-size: 14px; }
+                    .shift-badge { background: #4CAF50; color: white; font-size: 10px; padding: 2px 4px; border-radius: 4px; margin-bottom: 2px; display: inline-block; width: 100%; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+                    .shift-badge.off { background: #f44336; }
+                    .employee-selector { margin-bottom: 15px; }
+                    @media (max-width: 768px) { .app-container { flex-direction: column; } .sidebar { width: 100%; } .modal-content { width: 90%; } .calendar-day { min-height: 60px; font-size: 12px; } .shift-badge { font-size: 8px; } }
+                </style>
+
+                <div class="app-container">
+                    <div class="main-content">
+                        <div class="user-info">
+                            <div>
+                                <strong>${currentUser.name}</strong>
+                                <div class="role-badge">${currentUser.role === 'admin' ? 'Администратор' : (currentUser.role === 'manager' ? 'Руководитель' : 'Сотрудник')}</div>
+                                ${currentUser.role === 'manager' && currentUser.group ? `<div style="font-size: 11px; opacity: 0.9; margin-top: 3px;">${currentUser.alliance} - ${currentUser.group}</div>` : ''}
+                            </div>
+                            <button class="logout-btn" onclick="logout()">Выйти</button>
+                        </div>
+
+                        ${(currentUser.role === 'admin' || currentUser.role === 'manager') ? `
+                            ${currentUser.role === 'manager' && !currentUser.isSuperManager ? `
+                                <div class="restricted-note">
+                                    Вы руководитель группы "${currentUser.group}". Вы можете управлять только сотрудниками вашей группы.
+                                </div>
+                            ` : ''}
+                            ${currentUser.role === 'manager' && currentUser.isSuperManager ? `
+                                <div class="restricted-note">
+                                    Главный руководитель - вы можете управлять всеми группами.
+                                </div>
+                            ` : ''}
+                            
+                            <div class="card">
+                                <h1>Управление графиками</h1>
+                                <div class="form-group">
+                                    <label>Альянс</label>
+                                    <select id="allianceSelect">
+                                        <option value="">Выберите альянс</option>
+                                        ${(currentUser.role === 'admin' || currentUser.isSuperManager) ? 
+                                            `<option value="Пупкина">Альянс Пупкина</option>
+                                             <option value="Тумбочкина">Альянс Тумбочкина</option>
+                                             <option value="Петровича">Альянс Петровича</option>
+                                             <option value="Сидоровича">Альянс Сидоровича</option>` :
+                                            `<option value="${currentUser.alliance}">${currentUser.alliance}</option>`
+                                        }
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>Группа</label>
+                                    <select id="groupSelect" disabled>
+                                        <option value="">Сначала выберите альянс</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>Сотрудник</label>
+                                    <select id="employeeSelect" disabled>
+                                        <option value="">Сначала выберите группу</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="card" id="scheduleCard" style="display: none;">
+                                <h2>Добавить смену</h2>
+                                <div id="warningMessage" class="alert" style="display: none;"></div>
+                                <div class="form-group">
+                                    <label>Дата</label>
+                                    <select id="dateSelect"></select>
+                                </div>
+                                <div class="form-group">
+                                    <label>Начало смены</label>
+                                    <select id="startTimeSelect">
+                                        <option value="">Выберите время</option>
+                                        <option value="Выходной">Выходной</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>Конец смены</label>
+                                    <select id="endTimeSelect" disabled>
+                                        <option value="">Сначала выберите начало</option>
+                                    </select>
+                                </div>
+                                <button onclick="addShift()">Добавить график</button>
+                            </div>
+                        ` : ''}
+
+                        <div id="employeeDetailsCard" class="employee-details">
+                            <button class="back-btn" onclick="hideEmployeeDetails()">← Назад</button>
+                            <h3 id="detailsName"></h3>
+                            <p id="detailsGroup" style="color: #666; margin-bottom: 15px;"></p>
+                            <div id="shiftsListContainer"></div>
+                        </div>
+
+                        <div class="card">
+                            <h2>Список графиков</h2>
+                            <div id="employeesTableContainer"></div>
+                        </div>
+                    </div>
+
+                    <div class="sidebar">
+                        <div class="card">
+                            <h2>Общая статистика</h2>
+                            <div id="statsContainer"></div>
+                        </div>
+                        
+                        <div class="card">
+                            <h2>Календарь смен</h2>
+                            <div class="employee-selector">
+                                <label>Выберите сотрудника</label>
+                                <select id="calendarEmployeeSelect">
+                                    <option value="">-- Выберите сотрудника --</option>
+                                </select>
+                            </div>
+                            <div id="calendarContainer"></div>
+                        </div>
+                        
+                        ${currentUser.role === 'employee' ? `
+                            <div class="card">
+                                <h3>Мой график</h3>
+                                <div id="mySchedule"></div>
+                            </div>
+                        ` : ''}
+                    </div>
+                </div>
+
+                <div id="confirmModal" class="modal">
+                    <div class="modal-content">
+                        <h3>Подтверждение</h3>
+                        <p id="modalMessage"></p>
+                        <div class="modal-buttons">
+                            <button onclick="closeModal()">Отмена</button>
+                            <button id="confirmActionBtn" style="background: #f44336;">Удалить</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+        
+        function initMainApp() {
+            if (currentUser.role === 'employee') {
+                loadEmployeeSchedule();
+                updateUI();
+                initCalendar();
+            } else {
+                generateDates();
+                generateStartTimes();
+                initAdminControls();
+                updateUI();
+                initCalendar();
+            }
+        }
+        
+        let currentCalendarDate = new Date();
+        
+        function initCalendar() {
+            const select = document.getElementById('calendarEmployeeSelect');
+            if (!select) return;
+            
+            let employees = getEmployees();
+            if (currentUser.role === 'manager' && !currentUser.isSuperManager && currentUser.group) {
+                employees = employees.filter(e => e.group === currentUser.group && e.alliance === currentUser.alliance);
+            }
+            
+            select.innerHTML = '<option value="">-- Выберите сотрудника --</option>';
+            employees.forEach(emp => {
+                const option = document.createElement('option');
+                option.value = emp.name;
+                option.textContent = `${emp.name} (${emp.group})`;
+                select.appendChild(option);
+            });
+            
+            select.addEventListener('change', function() {
+                renderCalendar();
+            });
+            
+            renderCalendar();
+        }
+        
+        function renderCalendar() {
+            const container = document.getElementById('calendarContainer');
+            const select = document.getElementById('calendarEmployeeSelect');
+            if (!container) return;
+            
+            const employeeName = select ? select.value : '';
+            if (!employeeName) {
+                container.innerHTML = '<div class="alert alert-info">Выберите сотрудника для просмотра календаря смен</div>';
+                return;
+            }
+            
+            const employees = getEmployees();
+            const employee = employees.find(e => e.name === employeeName);
+            if (!employee) {
+                container.innerHTML = '<div class="alert alert-warning">Сотрудник не найден</div>';
+                return;
+            }
+            
+            const year = currentCalendarDate.getFullYear();
+            const month = currentCalendarDate.getMonth();
+            const firstDayOfMonth = new Date(year, month, 1);
+            const startDayOfWeek = firstDayOfMonth.getDay();
+            const daysInMonth = new Date(year, month + 1, 0).getDate();
+            const prevMonthDays = new Date(year, month, 0).getDate();
+            
+            const weekdays = ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс'];
+            let startOffset = startDayOfWeek === 0 ? 6 : startDayOfWeek - 1;
+            
+            let html = `
+                <div class="calendar-container">
+                    <div class="calendar-header">
+                        <button class="calendar-nav-btn" onclick="changeCalendarMonth(-1)">◀</button>
+                        <span>${monthNames[month]} ${year}</span>
+                        <button class="calendar-nav-btn" onclick="changeCalendarMonth(1)">▶</button>
+                    </div>
+                    <div class="calendar-weekdays">
+                        ${weekdays.map(day => `<div>${day}</div>`).join('')}
+                    </div>
+                    <div class="calendar-days">
+            `;
+            
+            const today = new Date();
+            const todayStr = today.toISOString().split('T')[0];
+            
+            for (let i = 0; i < startOffset; i++) {
+                const prevDate = prevMonthDays - startOffset + i + 1;
+                html += `<div class="calendar-day other-month"><div class="day-number">${prevDate}</div></div>`;
+            }
+            
+            for (let d = 1; d <= daysInMonth; d++) {
+                const dateStr = `${year}-${String(month + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+                const isToday = dateStr === todayStr;
+                const shift = employee.shifts.find(s => s.date === dateStr);
+                
+                let shiftHtml = '';
+                if (shift) {
+                    const shiftText = shift.startTime === 'Выходной' ? 'Выходной' : `${shift.startTime}${shift.endTime ? '-' + shift.endTime : ''}`;
+                    shiftHtml = `<div class="shift-badge ${shift.startTime === 'Выходной' ? 'off' : ''}">${shiftText}</div>`;
+                }
+                
+                html += `<div class="calendar-day ${isToday ? 'today' : ''}">
+                            <div class="day-number">${d}</div>
+                            ${shiftHtml}
+                         </div>`;
+            }
+            
+            const totalCells = Math.ceil((startOffset + daysInMonth) / 7) * 7;
+            const remainingCells = totalCells - (startOffset + daysInMonth);
+            for (let i = 1; i <= remainingCells; i++) {
+                html += `<div class="calendar-day other-month"><div class="day-number">${i}</div></div>`;
+            }
+            
+            html += `</div></div>`;
+            container.innerHTML = html;
+        }
+        
+        const monthNames = ['Январь', 'Февраль', 'Март', 'Апрель', 'Май', 'Июнь', 'Июль', 'Август', 'Сентябрь', 'Октябрь', 'Ноябрь', 'Декабрь'];
+        
+        function changeCalendarMonth(delta) {
+            currentCalendarDate.setMonth(currentCalendarDate.getMonth() + delta);
+            renderCalendar();
+        }
+        
+        function loadEmployeeSchedule() {
+            const employees = getEmployees();
+            const employee = employees.find(e => e.name === currentUser.name);
+            const container = document.getElementById('mySchedule');
+            if (!container) return;
+            
+            if (!employee || employee.shifts.length === 0) {
+                container.innerHTML = '<div class="alert alert-info">У вас пока нет назначенных смен</div>';
+                return;
+            }
+            
+            const sortedShifts = [...employee.shifts].sort((a,b) => new Date(a.date) - new Date(b.date));
+            let html = '<div class="table-wrapper">能able<thead><tr><th>Дата</th><th>День недели</th><th>Смена</th></tr></thead><tbody>';
+            const weekdays = ['Воскресенье', 'Понедельник', 'Вторник', 'Среда', 'Четверг', 'Пятница', 'Суббота'];
+            
+            sortedShifts.forEach(shift => {
+                const date = new Date(shift.date);
+                const shiftText = shift.startTime === 'Выходной' ? 'Выходной' : `${shift.startTime} - ${shift.endTime}`;
+                html += `<tr><td>${shift.date}</td><td>${weekdays[date.getDay()]}</td><td>${shiftText}</td></tr>`;
+            });
+            html += '</tbody>树</div>';
+            container.innerHTML = html;
+        }
+        
+        function initAdminControls() {
+            const allianceSelect = document.getElementById('allianceSelect');
+            if (allianceSelect) {
+                allianceSelect.addEventListener('change', updateGroups);
+            }
+            const groupSelect = document.getElementById('groupSelect');
+            if (groupSelect) {
+                groupSelect.addEventListener('change', updateEmployees);
+            }
+            const startSelect = document.getElementById('startTimeSelect');
+            if (startSelect) {
+                startSelect.addEventListener('change', updateEndTimes);
+            }
+        }
+        
+        function generateDates() {
+            const dateSelect = document.getElementById('dateSelect');
+            if (!dateSelect) return;
+            const today = new Date();
+            for (let i = 0; i < 30; i++) {
+                const date = new Date(today);
+                date.setDate(today.getDate() + i);
+                const formattedDate = date.toISOString().split('T')[0];
+                const weekdays = ['Воскресенье', 'Понедельник', 'Вторник', 'Среда', 'Четверг', 'Пятница', 'Суббота'];
+                const option = document.createElement('option');
+                option.value = formattedDate;
+                option.textContent = `${formattedDate} (${weekdays[date.getDay()]})`;
+                dateSelect.appendChild(option);
+            }
+        }
+        
+        function generateStartTimes() {
+            const startSelect = document.getElementById('startTimeSelect');
+            if (!startSelect) return;
+            startSelect.innerHTML = '<option value="">Выберите время</option><option value="Выходной">Выходной</option>';
+            for (let hour = 6; hour < 24; hour++) {
+                for (let minute of [0, 15, 30, 45]) {
+                    const timeValue = `${String(hour).padStart(2, '0')}:${String(minute).padStart(2, '0')}`;
+                    const option = document.createElement('option');
+                    option.value = timeValue;
+                    option.textContent = timeValue;
+                    startSelect.appendChild(option);
+                }
+            }
+        }
+        
+        function updateGroups() {
+            const alliance = document.getElementById('allianceSelect').value;
+            const groupSelect = document.getElementById('groupSelect');
+            const employeeSelect = document.getElementById('employeeSelect');
+            const scheduleCard = document.getElementById('scheduleCard');
+            
+            groupSelect.innerHTML = '<option value="">Выберите группу</option>';
+            employeeSelect.innerHTML = '<option value="">Сначала выберите группу</option>';
+            employeeSelect.disabled = true;
+            
+            if (alliance && alliancesData[alliance]) {
+                let groups = alliancesData[alliance];
+                if (currentUser.role === 'manager' && !currentUser.isSuperManager && currentUser.group) {
+                    groups = groups.filter(g => g.name === currentUser.group);
+                }
+                groups.forEach(group => {
+                    const option = document.createElement('option');
+                    option.value = group.name;
+                    option.textContent = group.name;
+                    groupSelect.appendChild(option);
+                });
+                groupSelect.disabled = false;
+                scheduleCard.style.display = 'block';
+            } else {
+                groupSelect.disabled = true;
+                scheduleCard.style.display = 'none';
+            }
+        }
+        
+        function updateEmployees() {
+            const alliance = document.getElementById('allianceSelect').value;
+            const group = document.getElementById('groupSelect').value;
+            const employeeSelect = document.getElementById('employeeSelect');
+            
+            employeeSelect.innerHTML = '<option value="">Выберите сотрудника</option>';
+            
+            if (alliance && group && alliancesData[alliance]) {
+                const selectedGroup = alliancesData[alliance].find(g => g.name === group);
+                if (selectedGroup) {
+                    selectedGroup.employees.forEach(emp => {
+                        const option = document.createElement('option');
+                        option.value = emp;
+                        option.textContent = emp;
+                        employeeSelect.appendChild(option);
+                    });
+                    employeeSelect.disabled = false;
+                }
+            }
+        }
+        
+        function updateEndTimes() {
+            const startTime = document.getElementById('startTimeSelect').value;
+            const endSelect = document.getElementById('endTimeSelect');
+            if (startTime === 'Выходной') {
+                endSelect.disabled = true;
+                endSelect.innerHTML = '<option value="">Выходной день</option>';
+                return;
+            }
+            if (startTime) {
+                endSelect.disabled = false;
+                endSelect.innerHTML = '<option value="">Выберите время</option>';
+                const [startHour, startMinute] = startTime.split(':').map(Number);
+                for (let hour = startHour; hour <= 24; hour++) {
+                    for (let minute of [0, 15, 30, 45]) {
+                        if (hour === startHour && minute <= startMinute) continue;
+                        if (hour === 24 && minute > 0) continue;
+                        const timeValue = `${String(hour === 24 ? 0 : hour).padStart(2, '0')}:${String(minute).padStart(2, '0')}`;
+                        const option = document.createElement('option');
+                        option.value = timeValue;
+                        option.textContent = hour === 24 ? `00:${String(minute).padStart(2, '0')} (след. день)` : timeValue;
+                        endSelect.appendChild(option);
+                    }
+                }
+            }
+        }
+        
+        function getEmployees() {
+            let employees = JSON.parse(localStorage.getItem('employees') || '[]');
+            if (employees.length === 0) {
+                const initialEmployees = [
+                    { name: 'Сизый Александр Петрович', alliance: 'Пупкина', group: 'Группа Сизых', shifts: [] },
+                    { name: 'Сизый Мария Ивановна', alliance: 'Пупкина', group: 'Группа Сизых', shifts: [] },
+                    { name: 'Васильков Иван Сергеевич', alliance: 'Пупкина', group: 'Группа Василькова', shifts: [] }
+                ];
+                localStorage.setItem('employees', JSON.stringify(initialEmployees));
+                return initialEmployees;
+            }
+            return employees;
+        }
+        
+        function saveEmployees(employees) {
+            localStorage.setItem('employees', JSON.stringify(employees));
+            updateUI();
+            if (currentUser.role === 'employee') loadEmployeeSchedule();
+            initCalendar();
+        }
+        
+        function addShift() {
+            const alliance = document.getElementById('allianceSelect').value;
+            const group = document.getElementById('groupSelect').value;
+            const employeeName = document.getElementById('employeeSelect').value;
+            const date = document.getElementById('dateSelect').value;
+            const startTime = document.getElementById('startTimeSelect').value;
+            const endTime = document.getElementById('endTimeSelect').value;
+            
+            if (!alliance || !group || !employeeName || !date || !startTime) {
+                showMessage('Заполните все поля!', 'error');
+                return;
+            }
+            
+            const shift = { date, startTime, endTime: startTime === 'Выходной' ? '' : endTime };
+            let employees = getEmployees();
+            let employee = employees.find(e => e.name === employeeName);
+            
+            if (employee) {
+                employee.shifts.push(shift);
+            } else {
+                employees.push({ name: employeeName, alliance, group, shifts: [shift] });
+            }
+            
+            saveEmployees(employees);
+            showMessage('Смена успешно добавлена!', 'success');
+            
+            document.getElementById('startTimeSelect').value = '';
+            const endSelect = document.getElementById('endTimeSelect');
+            if (endSelect) {
+                endSelect.innerHTML = '<option value="">Сначала выберите начало</option>';
+                endSelect.disabled = true;
+            }
+        }
+        
+        function updateUI() {
+            updateEmployeesTable();
+            updateStatistics();
+        }
+        
+        function updateEmployeesTable() {
+            const container = document.getElementById('employeesTableContainer');
+            if (!container) return;
+            let employees = getEmployees();
+            
+            if (currentUser.role === 'manager' && !currentUser.isSuperManager && currentUser.group) {
+                employees = employees.filter(e => e.group === currentUser.group && e.alliance === currentUser.alliance);
+            }
+            
+            if (employees.length === 0) {
+                container.innerHTML = '<div class="alert alert-info">Нет добавленных графиков</div>';
+                return;
+            }
+            
+            let html = '<div class="table-wrapper"><thead><tr></tr></thead><tbody>';
+            employees.forEach((emp, idx) => {
+                const shiftsText = emp.shifts.map(s => `${s.date} ${s.startTime === 'Выходной' ? 'Выходной' : s.startTime + '-' + s.endTime}`).join('<br>');
+                html += `<tr>
+                    <td><strong>${emp.name}</strong></td>
+                    <td>${emp.group}</td>
+                    <td style="font-size:12px">${shiftsText || '—'}</td>
+                    <td><div class="action-buttons">
+                        <button class="btn-icon btn-view" onclick="viewEmployee('${emp.name}')">просмотреть</button>
+                        ${(currentUser.role === 'admin' || (currentUser.role === 'manager' && currentUser.group === emp.group)) ? 
+                            `<button class="btn-icon btn-delete" onclick="confirmDeleteEmployee('${emp.name}')">удалить</button>` : ''}
+                    </div></td>
+                </tr>`;
+            });
+            html += '</tbody></div>';
+            container.innerHTML = html;
+        }
+        
+        function viewEmployee(employeeName) {
+            const employees = getEmployees();
+            const employee = employees.find(e => e.name === employeeName);
+            if (!employee) return;
+            
+            const detailsCard = document.getElementById('employeeDetailsCard');
+            if (detailsCard) detailsCard.style.display = 'block';
+            const nameElem = document.getElementById('detailsName');
+            if (nameElem) nameElem.textContent = employee.name;
+            const groupElem = document.getElementById('detailsGroup');
+            if (groupElem) groupElem.textContent = `${employee.alliance} - ${employee.group}`;
+            
+            const container = document.getElementById('shiftsListContainer');
+            if (!container) return;
+            container.innerHTML = '';
+            employee.shifts.forEach((shift, shiftIndex) => {
+                const shiftDiv = document.createElement('div');
+                shiftDiv.className = 'shift-item';
+                const shiftText = shift.startTime === 'Выходной' ? 'Выходной' : `${shift.startTime} - ${shift.endTime}`;
+                shiftDiv.innerHTML = `
+                    <div><strong>${shift.date}</strong><br>${shiftText}</div>
+                    ${(currentUser.role === 'admin' || (currentUser.role === 'manager' && currentUser.group === employee.group)) ? 
+                        `<button class="btn-icon btn-delete" onclick="confirmDeleteShift('${employee.name}', ${shiftIndex})">🗑️</button>` : ''}
+                `;
+                container.appendChild(shiftDiv);
+            });
+        }
+        
+        function hideEmployeeDetails() {
+            const detailsCard = document.getElementById('employeeDetailsCard');
+            if (detailsCard) detailsCard.style.display = 'none';
+        }
+        
+        function confirmDeleteEmployee(employeeName) {
+            showModal(`Удалить сотрудника "${employeeName}"?`, () => {
+                let employees = getEmployees();
+                const index = employees.findIndex(e => e.name === employeeName);
+                if (index !== -1) employees.splice(index, 1);
+                saveEmployees(employees);
+                hideEmployeeDetails();
+            });
+        }
+        
+        function confirmDeleteShift(employeeName, shiftIndex) {
+            showModal('Удалить эту смену?', () => {
+                let employees = getEmployees();
+                const employee = employees.find(e => e.name === employeeName);
+                if (employee) employee.shifts.splice(shiftIndex, 1);
+                saveEmployees(employees);
+                viewEmployee(employeeName);
+            });
+        }
+        
+        function updateStatistics() {
+            const container = document.getElementById('statsContainer');
+            if (!container) return;
+            let employees = getEmployees();
+            
+            if (currentUser.role === 'manager' && !currentUser.isSuperManager && currentUser.group) {
+                employees = employees.filter(e => e.group === currentUser.group);
+            }
+            
+            let totalShifts = 0;
+            employees.forEach(emp => { totalShifts += emp.shifts.length; });
+            container.innerHTML = `
+                <div class="stat-item"><div class="stat-label">Сотрудников</div><div class="stat-value">${employees.length}</div></div>
+                <div class="stat-item"><div class="stat-label">Всего смен</div><div class="stat-value">${totalShifts}</div></div>
+                <div class="stat-item"><div class="stat-label">Среднее смен</div><div class="stat-value">${employees.length ? (totalShifts / employees.length).toFixed(1) : 0}</div></div>
+            `;
+        }
+        
+        function showMessage(msg, type) {
+            const warningDiv = document.getElementById('warningMessage');
+            if (warningDiv) {
+                warningDiv.innerHTML = msg;
+                warningDiv.className = `alert alert-${type === 'error' ? 'warning' : 'info'}`;
+                warningDiv.style.display = 'block';
+                setTimeout(() => warningDiv.style.display = 'none', 3000);
+            }
+        }
+        
+        let currentDeleteCallback = null;
+        function showModal(message, callback) {
+            const modal = document.getElementById('confirmModal');
+            if (!modal) return;
+            const msgElem = document.getElementById('modalMessage');
+            if (msgElem) msgElem.textContent = message;
+            currentDeleteCallback = callback;
+            modal.style.display = 'block';
+        }
+        
+        function closeModal() {
+            const modal = document.getElementById('confirmModal');
+            if (modal) modal.style.display = 'none';
+            currentDeleteCallback = null;
+        }
+        
+        window.logout = function() { location.reload(); };
+        window.addShift = addShift;
+        window.viewEmployee = viewEmployee;
+        window.hideEmployeeDetails = hideEmployeeDetails;
+        window.confirmDeleteEmployee = confirmDeleteEmployee;
+        window.confirmDeleteShift = confirmDeleteShift;
+        window.closeModal = closeModal;
+        window.changeCalendarMonth = changeCalendarMonth;
+        
+        const confirmBtn = document.getElementById('confirmActionBtn');
+        if (confirmBtn) {
+            confirmBtn.onclick = () => {
+                if (currentDeleteCallback) currentDeleteCallback();
+                closeModal();
+            };
+        }
+    </script>
+</body>
+</html>
